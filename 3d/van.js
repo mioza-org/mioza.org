@@ -681,7 +681,16 @@ function workshop(p,again){
 function sketchbook(studio){
   const pair=group(studio,-1.24,0,3.76,0);
   const skin=0xffbf93,hair=0xc23b14,light=0xf35e1a,deep=0x852810;
-  const blue=0x365e8a,denim=0x487da7,shirt=0xffc45b,teal=0x368e8c;
+  const blue=0x365e8a,denim=0x487da7,yellow=0xffc45b,teal=0x368e8c;
+  // Za's shirt is pink flannel, the same as her drawing on the page (the owner, 2026-12-26): pink, darker bands crossing, a thin light line through them
+  const shirt=(()=>{
+    const cv=document.createElement('canvas');cv.width=cv.height=64;const c=cv.getContext('2d');
+    c.fillStyle='#f4a6bf';c.fillRect(0,0,64,64);
+    c.globalAlpha=.5;c.fillStyle='#d9608a';for(const at of [9,41]){c.fillRect(0,at,64,14);c.fillRect(at,0,14,64)}
+    c.globalAlpha=.65;c.fillStyle='#fff';c.fillRect(0,31,64,3);c.fillRect(31,0,3,64);
+    const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(4,4);
+    return new T.MeshStandardMaterial({map:tx,roughness:.9});
+  })();
   const dark=0x39252a,cream=0xffedc8;
   function oval(p,x,y,z,a,b,c,m){
     const o=add(p,new T.SphereGeometry(1,24,16),m,x,y,z);o.scale.set(a,b,c);return o;
@@ -753,7 +762,7 @@ function sketchbook(studio){
   box(desk,.61,.008,.466,0xfffaea,.015,.823,.041);
   for(let j=0;j<10;j++)add(desk,new T.TorusGeometry(.021,.004,6,10),0x414453,-.275,.822,-.15+j*.041).rotation.y=Math.PI/2;
   brushes(desk,-.532,.765,-.057);
-  for(let j=0;j<3;j++)strut(desk,[.406,.778,-.018+j*.061],[.598,.778,.036+j*.035],.011,[0xc45b2b,teal,shirt][j]);
+  for(let j=0;j<3;j++)strut(desk,[.406,.778,-.018+j*.061],[.598,.778,.036+j*.035],.011,[0xc45b2b,teal,yellow][j]);
   // Her free hand anchors the edge of the sketch pad.
   limb(girl,[.218,1.031,.079],[.305,.842,.213],.062,shirt);
   limb(girl,[.305,.842,.213],[.266,.863,.397],.046,skin);
